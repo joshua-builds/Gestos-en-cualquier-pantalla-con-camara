@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestureFlow | Control Remoto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="logo">GESTURE<span>FLOW</span></div>
+            <div class="conn-badge" id="conn-badge">
+                <span class="conn-dot"></span> Desconectado
+            </div>
+        </header>
+
+        <!-- Camera Feed (main area) -->
+        <div id="camera-container">
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="hands-overlay"></canvas>
+            <div id="no-camera">
+                <div class="nc-icon">📷</div>
+                <p>Presiona <strong>INICIAR</strong> para activar</p>
+            </div>
+        </div>
+
+        <!-- Gesture / Mode Display -->
+        <div id="gesture-bar">
+            <div class="gesture-icon" id="g-icon">🖐️</div>
+            <div class="gesture-info">
+                <div class="gesture-name" id="g-name">Inactivo</div>
+                <div class="gesture-hint" id="g-hint">Activa la cámara para comenzar</div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div id="controls">
+            <button class="btn btn-start" id="btn-start">▶ INICIAR</button>
+            <button class="btn btn-stop hidden" id="btn-stop">⏹ DETENER</button>
+        </div>
+
+        <!-- Screen info -->
+        <div id="info-bar">
+            <span id="screen-info">🖥️ ---</span>
+            <span class="esc-badge"><kbd>ESC</kbd> Emergencia</span>
+        </div>
+
+        <!-- Gesture Guide -->
+        <div id="gesture-guide">
+            <div class="guide-item"><span>☝️</span> Mover cursor</div>
+            <div class="guide-item"><span>🤏</span> Click</div>
+            <div class="guide-item"><span>✌️</span> Scroll</div>
+            <div class="guide-item"><span>🖐️</span> Pausa</div>
+        </div>
+
+        <!-- Emergency Overlay -->
+        <div id="emergency-overlay">
+            <div class="emergency-content">
+                <div class="emergency-icon">🛑</div>
+                <h1>PARADA DE EMERGENCIA</h1>
+                <p>Control del mouse desactivado</p>
+                <button class="btn btn-dismiss" id="btn-dismiss">Cerrar</button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="gesture-engine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
